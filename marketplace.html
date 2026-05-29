@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Marketplace — 4Tplayers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .market-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+    .cards-feed { max-width: 720px; margin: 0 auto; padding: 1rem; }
+    .social-card { background: rgba(10, 16, 30, 0.95); border: 1px solid rgba(148, 163, 184, 0.1); border-radius: 16px; margin-bottom: 2rem; overflow: hidden; transition: box-shadow 0.2s; }
+    .social-card:hover { box-shadow: 0 8px 32px rgba(56, 189, 248, 0.12); }
+    .card-header { padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    .seller-info { display: flex; align-items: center; gap: 0.75rem; }
+    .seller-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); display: flex; align-items: center; justify-content: center; color: #050816; font-weight: 700; }
+    .seller-name { font-weight: 600; font-size: 0.95rem; }
+    .seller-email { font-size: 0.8rem; color: var(--muted); }
+    .card-rank-badge { background: rgba(94, 234, 212, 0.12); color: var(--accent); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .gallery { display: grid; gap: 0.5rem; padding: 1rem; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 12px; background: #000; }
+    .gallery-main { grid-column: 1 / -1; height: 320px; }
+    .gallery-thumb { height: 80px; }
+    .gallery-item img, .gallery-item video { width: 100%; height: 100%; object-fit: cover; }
+    .card-content { padding: 1.2rem; }
+    .card-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 0.5rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .price-badge { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #050816; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 1rem; white-space: nowrap; }
+    .card-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; padding: 1rem 0; border-top: 1px solid rgba(148, 163, 184, 0.08); border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    .meta-item { text-align: center; }
+    .meta-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .meta-value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+    .card-desc { color: var(--muted); line-height: 1.6; margin: 1rem 0; }
+    .account-details { background: rgba(56, 189, 248, 0.08); padding: 1rem; border-radius: 12px; margin: 1rem 0; border-left: 3px solid var(--accent); }
+    .detail-row { display: flex; justify-content: space-between; align-items: center; margin: 0.5rem 0; padding: 0.5rem 0; }
+    .detail-label { color: var(--muted); font-size: 0.9rem; }
+    .detail-value { color: var(--text); font-weight: 600; font-family: monospace; }
+    .contact-section { background: rgba(99, 102, 241, 0.08); padding: 1rem; border-radius: 12px; margin: 1rem 0; border-left: 3px solid #6366f1; }
+    .card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .card-actions button { flex: 1; }
+    .plus-btn { padding: 0.6rem 1rem; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #050816; font-weight: 700; border: none; cursor: pointer; }
+    
+    /* Modal styles */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 100; place-items: center; padding: 1rem; }
+    .modal.active { display: grid; }
+    .modal-content { background: var(--surface); border-radius: 16px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; }
+    .modal-header { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.4rem; font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; color: var(--text); font-family: inherit; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .image-upload { border: 2px dashed rgba(94, 234, 212, 0.3); border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .image-upload:hover { border-color: var(--accent); background: rgba(94, 234, 212, 0.05); }
+    .image-upload input { display: none; }
+    .image-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+    .preview-item { position: relative; width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #000; }
+    .preview-item img, .preview-item video { width: 100%; height: 100%; object-fit: cover; }
+    .preview-remove { position: absolute; top: 4px; right: 4px; background: rgba(239, 68, 68, 0.8); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.5rem; }
+    .sold-badge { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header market-header">
+    <div class="brand">
+      <img src="imgs/logo-pubg.jpg" class="brand-logo" alt="logo">
+      <div><h1>Marketplace</h1><p class="brand-sub">Buy & sell accounts</p></div>
+    </div>
+    <div>
+      <button id="addListing" class="plus-btn">+ List Account</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cards-feed" id="cardsFeed">
+      <!-- Social cards inserted here -->
+    </div>
+  </main>
+
+  <!-- Add Listing Modal -->
+  <div id="listingModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">Create Account Listing</div>
+      
+      <form id="listingForm">
+        <!-- Basic Info -->
+        <div class="form-group">
+          <label>Account Title</label>
+          <input type="text" id="l_title" placeholder="e.g., PUBG Diamond Rank Account" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Game</label>
+            <select id="l_game" required>
+              <option value="PUBG">PUBG Mobile</option>
+              <option value="Free Fire">Free Fire</option>
+              <option value="Other">Other Game</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Player Rank</label>
+            <select id="l_rank" required>
+              <option value="Bronze">Bronze</option>
+              <option value="Silver">Silver</option>
+              <option value="Gold">Gold</option>
+              <option value="Platinum">Platinum</option>
+              <option value="Diamond">Diamond</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Account Details -->
+        <div class="form-group">
+          <label>Account Number / UID</label>
+          <input type="text" id="l_accountNumber" placeholder="e.g., 5234892345">
+        </div>
+
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="l_price" min="1" step="0.01" placeholder="99.99" required>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Phone</label>
+            <input type="text" id="l_contact" placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Telegram</label>
+            <input type="text" id="l_contact2" placeholder="WhatsApp number">
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Account Description</label>
+          <textarea id="l_description" placeholder="Describe the account details, skins, achievements, etc..."></textarea>
+        </div>
+
+        <!-- Media Upload -->
+        <div class="form-group">
+          <label>Upload Images & Videos</label>
+          <div class="image-upload" id="uploadZone">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📸 🎥</div>
+            <div style="color: var(--muted);">Drag & drop images/videos here or click to browse</div>
+            <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem;">Max 8 files, 50MB each</div>
+            <input type="file" id="l_files" accept="image/*,video/*" multiple>
+          </div>
+          <div class="image-preview" id="preview"></div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="modal-actions">
+          <button type="button" id="cancelListing" class="ghost-button">Cancel</button>
+          <button type="submit" class="cta-button">Create Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="marketplace-new.js"></script>
+</body>
+</html>

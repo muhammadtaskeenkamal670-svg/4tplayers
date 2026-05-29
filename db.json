@@ -1,0 +1,63 @@
+{
+  "users": {
+    "mu@gmail.com": {
+      "username": "kamal",
+      "email": "mu@gmail.com",
+      "passwordHash": "$2a$10$mGDN7pMJFiMEW39jMOMcRucC0DkcIxJKMa5.o89FsSr9gCQtFFuMy",
+      "role": "seller",
+      "createdAt": "2026-05-29T03:55:25.917Z"
+    },
+    "muhammadtaskeenkamal670@gmail.com": {
+      "username": "ddd",
+      "email": "muhammadtaskeenkamal670@gmail.com",
+      "passwordHash": "$2a$10$S0Ie5F6gmrh6ESIkoTABS.taof9OQfnGdeFja8NYJI9YItR9IyY2e",
+      "role": "publisher",
+      "createdAt": "2026-05-29T05:07:13.414Z"
+    }
+  },
+  "listings": [
+    {
+      "id": 1780030137009,
+      "seller": "mu@gmail.com",
+      "title": "pubg platinium rank",
+      "price": 100,
+      "game": "PUBG",
+      "account": {},
+      "media": [],
+      "rank": "Bronze",
+      "contact": "03106160910",
+      "description": "asdfhhhgfdsazzzxc ",
+      "accountNumber": "5223245",
+      "autoDeliver": false,
+      "reserved": false,
+      "sold": false,
+      "createdAt": "2026-05-29T04:48:57.009Z"
+    },
+    {
+      "id": 1780030186443,
+      "seller": "mu@gmail.com",
+      "title": "poiduhsadasd",
+      "price": 123,
+      "game": "PUBG",
+      "account": {},
+      "media": [
+        "/uploads/upload-1780030186431-0.jpg"
+      ],
+      "rank": "Bronze",
+      "contact": "3124325345",
+      "description": "2222222222222222",
+      "accountNumber": "32324",
+      "autoDeliver": false,
+      "reserved": false,
+      "sold": false,
+      "createdAt": "2026-05-29T04:49:46.444Z"
+    }
+  ],
+  "orders": [],
+  "sessions": {
+    "b958e6025111b570609844dc3fcbe237e1dcb436ea1e9160": "mu@gmail.com",
+    "9dac32eab301aa2f3a60794dab1de9e3aab8fcb2b7d25d0d": "muhammadtaskeenkamal670@gmail.com"
+  },
+  "mediaHashes": {},
+  "logs": []
+}
